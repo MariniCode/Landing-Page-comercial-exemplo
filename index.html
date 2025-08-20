@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolutions - Soluções Digitais Inovadoras</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+
+.header {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    z-index: auto !important;
+    transform: none !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    display: block !important;
+    visibility: visible !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
+}
+
+.hero {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    transform: none !important;
+    position: static !important;
+    min-height: 100vh !important;
+}
+
+.hero-background {
+    position: absolute !important;
+    transform: none !important;
+}
+
+.hero * {
+    transform: none !important;
+}
+
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex !important;
+    }
+
+    .nav-menu {
+        position: fixed !important;
+        top: 70px !important;
+        left: -100% !important;
+        width: 100% !important;
+        height: calc(100vh - 70px) !important;
+        background: white !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        padding-top: 50px !important;
+        transition: left 0.3s ease !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
+        z-index: 1000 !important;
+    }
+
+    .nav-menu.active {
+        left: 0 !important;
+    }
+
+    .nav-menu li {
+        margin: 20px 0 !important;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader">
+            <div class="spinner"></div>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="/placeholder.svg?height=40&width=120&text=TechSolutions" alt="TechSolutions Logo">
+                </div>
+                
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Início</a></li>
+                    <li><a href="#about" class="nav-link">Sobre</a></li>
+                    <li><a href="#services" class="nav-link">Serviços</a></li>
+                    <li><a href="#portfolio" class="nav-link">Portfólio</a></li>
+                    <li><a href="#testimonials" class="nav-link">Depoimentos</a></li>
+                    <li><a href="#contact" class="nav-link">Contato</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-cta">
+                        <i class="fas fa-phone"></i>
+                        Fale Conosco
+                    </button>
+                    <button class="nav-toggle" id="navToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <div class="hero-particles" id="particles"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="container">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="highlight">Transformamos</span> suas ideias em
+                        <span class="typewriter" id="typewriter"></span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Somos especialistas em desenvolvimento web, aplicativos mobile e soluções digitais 
+                        que impulsionam o crescimento do seu negócio.
+                    </p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('services')">
+                            <i class="fas fa-rocket"></i>
+                            Nossos Serviços
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('portfolio')">
+                            <i class="fas fa-play"></i>
+                            Ver Portfólio
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="150">0</span>
+                            <span class="stat-label">Projetos Concluídos</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="98">0</span>
+                            <span class="stat-label">% Satisfação</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-label">Anos de Experiência</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Sobre Nós</span>
+                <h2 class="section-title">Quem Somos</h2>
+                <p class="section-subtitle">
+                    Uma empresa jovem e inovadora, focada em entregar soluções digitais de alta qualidade
+                </p>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nossa História</h3>
+                    <p>
+                        Fundada em 2019, a TechSolutions nasceu da paixão por tecnologia e inovação. 
+                        Começamos como uma pequena startup e hoje somos referência em desenvolvimento 
+                        de soluções digitais personalizadas.
+                    </p>
+                    <p>
+                        Nossa missão é transformar ideias em realidade digital, oferecendo serviços 
+                        de alta qualidade que impulsionam o crescimento dos nossos clientes.
+                    </p>
+                    
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Equipe especializada</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tecnologias modernas</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Suporte 24/7</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Entrega no prazo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <div class="about-badge">
+                        <i class="fas fa-award"></i>
+                        <span>Empresa do Ano 2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nossos Serviços</span>
+                <h2 class="section-title">O que Fazemos</h2>
+                <p class="section-subtitle">
+                    Oferecemos soluções completas para transformar sua presença digital
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Desenvolvimento Web</h3>
+                    <p>
+                        Criamos sites e aplicações web responsivas, modernas e otimizadas 
+                        para todos os dispositivos.
+                    </p>
+                    <ul class="service-features">
+                        <li>Sites Responsivos</li>
+                        <li>E-commerce</li>
+                        <li>Sistemas Web</li>
+                        <li>Landing Pages</li>
+                    </ul>
+                    <button class="btn-service">Saiba Mais</button>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Apps Mobile</h3>
+                    <p>
+                        Desenvolvemos aplicativos nativos e híbridos para iOS e Android 
+                        com foco na experiência do usuário.
+                    </p>
+                    <ul class="service-features">
+                        <li>Apps iOS</li>
+                        <li>Apps Android</li>
+                        <li>Apps Híbridos</li>
+                        <li>UI/UX Design</li>
+                    </ul>
+                    <button class="btn-service">Saiba Mais</button>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3>Cloud Solutions</h3>
+                    <p>
+                        Implementamos soluções em nuvem escaláveis e seguras para 
+                        otimizar seus processos de negócio.
+                    </p>
+                    <ul class="service-features">
+                        <li>AWS/Azure</li>
+                        <li>DevOps</li>
+                        <li>Backup Cloud</li>
+                        <li>Monitoramento</li>
+                    </ul>
+                    <button class="btn-service">Saiba Mais</button>
+                </div>
+
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Marketing Digital</h3>
+                    <p>
+                        Estratégias completas de marketing digital para aumentar 
+                        sua visibilidade e conversões online.
+                    </p>
+                    <ul class="service-features">
+                        <li>SEO/SEM</li>
+                        <li>Redes Sociais</li>
+                        <li>Google Ads</li>
+                        <li>Analytics</li>
+                    </ul>
+                    <button class="btn-service">Saiba Mais</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Nosso Trabalho</span>
+                <h2 class="section-title">Portfólio</h2>
+                <p class="section-subtitle">
+                    Alguns dos projetos que desenvolvemos com excelência
+                </p>
+            </div>
+
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="mobile">Mobile</button>
+                <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="web">
+                    <img src="/placeholder.svg?height=300&width=400&text=Projeto+Web" alt="Projeto Web">
+                    <div class="portfolio-overlay">
+                        <h4>Site Corporativo</h4>
+                        <p>Desenvolvimento completo de site institucional</p>
+                        <div class="portfolio-links">
+                            <button class="btn-portfolio"><i class="fas fa-eye"></i></button>
+                            <button class="btn-portfolio"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="mobile">
+                    <img src="/placeholder.svg?height=300&width=400&text=App+Mobile" alt="App Mobile">
+                    <div class="portfolio-overlay">
+                        <h4>App de Delivery</h4>
+                        <p>Aplicativo mobile para delivery de comida</p>
+                        <div class="portfolio-links">
+                            <button class="btn-portfolio"><i class="fas fa-eye"></i></button>
+                            <button class="btn-portfolio"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="ecommerce">
+                    <img src="/placeholder.svg?height=300&width=400&text=E-commerce" alt="E-commerce">
+                    <div class="portfolio-overlay">
+                        <h4>Loja Virtual</h4>
+                        <p>Plataforma completa de e-commerce</p>
+                        <div class="portfolio-links">
+                            <button class="btn-portfolio"><i class="fas fa-eye"></i></button>
+                            <button class="btn-portfolio"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="web">
+                    <img src="/placeholder.svg?height=300&width=400&text=Dashboard" alt="Dashboard">
+                    <div class="portfolio-overlay">
+                        <h4>Dashboard Analytics</h4>
+                        <p>Sistema de análise de dados em tempo real</p>
+                        <div class="portfolio-links">
+                            <button class="btn-portfolio"><i class="fas fa-eye"></i></button>
+                            <button class="btn-portfolio"><i class="fas fa-external-link-alt"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Depoimentos</span>
+                <h2 class="section-title">O que Nossos Clientes Dizem</h2>
+                <p class="section-subtitle">
+                    A satisfação dos nossos clientes é nossa maior conquista
+                </p>
+            </div>
+
+            <div class="testimonials-slider" id="testimonialsSlider">
+                <div class="testimonial-item active">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>
+                                "A TechSolutions transformou completamente nossa presença digital. 
+                                O site ficou incrível e nossas vendas aumentaram 300% em 6 meses!"
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="/placeholder.svg?height=60&width=60&text=Cliente" alt="Cliente">
+                            <div class="author-info">
+                                <h4>Maria Silva</h4>
+                                <span>CEO, Fashion Store</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>
+                                "Profissionais excepcionais! Entregaram nosso app no prazo e com 
+                                qualidade superior. Recomendo para qualquer empresa."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="/placeholder.svg?height=60&width=60&text=Cliente" alt="Cliente">
+                            <div class="author-info">
+                                <h4>João Santos</h4>
+                                <span>Fundador, StartupTech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-item">
+                    <div class="testimonial-content">
+                        <div class="testimonial-text">
+                            <i class="fas fa-quote-left"></i>
+                            <p>
+                                "Excelente atendimento e suporte técnico. Nossa plataforma está 
+                                funcionando perfeitamente há mais de 2 anos."
+                            </p>
+                        </div>
+                        <div class="testimonial-author">
+                            <img src="/placeholder.svg?height=60&width=60&text=Cliente" alt="Cliente">
+                            <div class="author-info">
+                                <h4>Ana Costa</h4>
+                                <span>Diretora, EduTech</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-controls">
+                <button class="testimonial-btn prev" onclick="changeTestimonial(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="testimonials-dots">
+                    <span class="dot active" onclick="currentTestimonial(1)"></span>
+                    <span class="dot" onclick="currentTestimonial(2)"></span>
+                    <span class="dot" onclick="currentTestimonial(3)"></span>
+                </div>
+                <button class="testimonial-btn next" onclick="changeTestimonial(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contato</span>
+                <h2 class="section-title">Vamos Conversar</h2>
+                <p class="section-subtitle">
+                    Entre em contato conosco e vamos transformar suas ideias em realidade
+                </p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Informações de Contato</h3>
+                    <p>Estamos prontos para atender você e discutir seu próximo projeto.</p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Endereço</h4>
+                                <p>Rua das Tecnologias, 123<br>São Paulo, SP - 01234-567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h4>Telefone</h4>
+                                <p>(11) 9999-9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>contato@techsolutions.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Seu Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" name="phone" placeholder="Seu Telefone">
+                    </div>
+                    <div class="form-group">
+                        <select name="service" required>
+                            <option value="">Selecione um serviço</option>
+                            <option value="web">Desenvolvimento Web</option>
+                            <option value="mobile">App Mobile</option>
+                            <option value="cloud">Cloud Solutions</option>
+                            <option value="marketing">Marketing Digital</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Sua Mensagem" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/placeholder.svg?height=40&width=120&text=TechSolutions" alt="TechSolutions Logo">
+                    <p>Transformando ideias em soluções digitais inovadoras desde 2019.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Serviços</h4>
+                    <ul>
+                        <li><a href="#services">Desenvolvimento Web</a></li>
+                        <li><a href="#services">Apps Mobile</a></li>
+                        <li><a href="#services">Cloud Solutions</a></li>
+                        <li><a href="#services">Marketing Digital</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <ul>
+                        <li><a href="#about">Sobre Nós</a></li>
+                        <li><a href="#portfolio">Portfólio</a></li>
+                        <li><a href="#testimonials">Depoimentos</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                    <p><i class="fas fa-phone"></i> (11) 9999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@techsolutions.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechSolutions. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
